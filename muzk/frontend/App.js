@@ -153,11 +153,13 @@ class App extends Component {
     this.state = {
       data: [],
       loaded: false,
-      placeholder: "Loading"
+      placeholder: "Loading",
+      showPosts: window.location.hash === '#posts'
     };
   }
   // get tasks execute immediately after loading 
   componentDidMount() {
+    window.addEventListener('hashchange', this.handleHashChange);
     fetchAllPages(`${baseUrl}api/todo/`) // TODO: clean front
       .then(data => {
         this.setState(() => {
@@ -170,6 +172,14 @@ class App extends Component {
         });
       });
   }
+
+  componentWillUnmount() {
+    window.removeEventListener('hashchange', this.handleHashChange);
+  }
+
+  handleHashChange = () => {
+    this.setState({ showPosts: window.location.hash === '#posts' });
+  };
 
   handleUpdate = (updatedTodo) => {
     this.setState(state => ({
@@ -209,7 +219,7 @@ class App extends Component {
           <li>Loading tasks...</li> // if the data is not loaded
         )}
       </ul>
-      {window.location.hash === '#posts' && <Blog/> }
+      {this.state.showPosts && <Blog/> }
       <AboutBlock/>
       <Contact/>
       </div>
