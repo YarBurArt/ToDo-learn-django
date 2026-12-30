@@ -16,21 +16,13 @@ I leave some mistakes just to figure out how to solve them effectively and learn
 
 To work with the project, you will need to:
 
-1. Install Python 3.15t and uv on your computer
-
-1,5. Create a virtual environment via uv sync (although I find it more convenient via konda)
-
-2. Clone the repository into a local folder on your computer:
-
-
 `git clone https://github.com/YarBurArt/ToDo-learn-django.git`
 
 _OR SSH_ 
 
 `git clone git@github.com:YarBurArt/ToDo-learn-django.git`
 
-3. Install all dependencies by running the following commands:
-
+Install all dependencies by running the following commands:
 
 `cd ToDo-learn-django`
 
