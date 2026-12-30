@@ -4,9 +4,14 @@ from dmr.routing import Router
 from . import views
 
 post_router = Router(
-    'post/api/',
+    'api/',
     [
-        path('get_posts/', views.PostController.as_view(), name='get-posts'),
+        path('posts/', views.PostController.as_view(), name='posts'),
+        path(
+            'posts/<int:id>/',
+            views.PostDetailController.as_view(),
+            name='post-detail',
+        ),
     ],
     tags=['Posts'],
 )

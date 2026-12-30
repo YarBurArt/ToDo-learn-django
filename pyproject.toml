@@ -7,8 +7,8 @@ dependencies = [
     "crispy-bootstrap4>=2026.2",
     "django>=6.1.4,<7",
     "django-crispy-forms>=2.7",
-    "django-modern-rest[openapi,pydantic]>=0.18.2",
-    "pydantic>=2.14.4",
+    "django-modern-rest[msgspec]>=0.18.2",
+    "msgspec>=0.23.0",
 ]
 
 [dependency-groups]

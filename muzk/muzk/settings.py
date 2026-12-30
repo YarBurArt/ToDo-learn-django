@@ -24,7 +24,7 @@ SECRET_KEY = 'django-insecure-2l^9p4y4nwodw#ovn_^fh&65=d$aw2wz9=%&b8^(v2q^0yhz^5
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS: list[str] = []
 
 
 # Application definition
@@ -149,4 +149,5 @@ DMR_SETTINGS = {
         version='1.0.0',
         description='API for managing to-do items and blog posts.',
     ),
+    Settings.semantic_responses: False,
 }

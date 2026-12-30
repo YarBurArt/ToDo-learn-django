@@ -16,7 +16,7 @@ I leave some mistakes just to figure out how to solve them effectively and learn
 
 To work with the project, you will need to:
 
-1. Install Python 3.15.3 and uv on your computer
+1. Install Python 3.15t and uv on your computer
 
 1,5. Create a virtual environment via uv sync (although I find it more convenient via konda)
 

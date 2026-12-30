@@ -24,6 +24,16 @@ function formatDate(dateString) {
   const formattedDate = `${day}.${month}.${year} ${hours}:${minutes}:${seconds}`;
   return formattedDate;
 }
+const fetchAllPages = async (url) => {
+  const items = [];
+  let next = url;
+  while (next) {
+    const response = await axios.get(next);
+    items.push(...response.data.items);
+    next = response.data.next;
+  }
+  return items;
+};
 const UpdateTodoButton = ({ todoId, isComplete, onUpdate }) => {
   // draws button to change the status of task completion
   const handleUpdateTodo = async () => {
@@ -116,8 +126,7 @@ const Blog = () => {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const response = await axios.get(`${baseUrl}post/api/get_posts/`);
-        setData(response.data);
+        setData(await fetchAllPages(`${baseUrl}api/posts/`));
         setLoaded(true);
       } catch (error) {
         setPlaceholder('Something went wrong!');
@@ -149,19 +158,15 @@ class App extends Component {
   }
   // get tasks execute immediately after loading 
   componentDidMount() {
-    fetch(`${baseUrl}api/todo/`) // TODO: clean front
-      .then(response => {
-        if (!response.ok) {
-          return this.setState(() => {
-            return { placeholder: "Something went wrong!" };
-          });
-        }
-        return response.json();
-      }).then(
-        data => {
+    fetchAllPages(`${baseUrl}api/todo/`) // TODO: clean front
+      .then(data => {
         this.setState(() => {
           // console.log(data); // to check the accuracy of the data by eye  
           return { data, loaded: true };
+        });
+      }).catch(() => {
+        this.setState(() => {
+          return { placeholder: "Something went wrong!" };
         });
       });
   }

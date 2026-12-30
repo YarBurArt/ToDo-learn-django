@@ -1,20 +1,40 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+import msgspec
+from muzk.pagination import Page
+
+from .models import ToDo
 
 
-class ToDoCreate(BaseModel):
-    title: str = Field(min_length=1, max_length=500)
+class ToDoCreate(msgspec.Struct):
+    title: str
+
+    def __post_init__(self) -> None:
+        self.title = self.title.strip()
+        if not self.title or len(self.title) > 500:
+            raise msgspec.ValidationError('title must be 1 to 500 characters')
 
 
-class ToDoUpdate(BaseModel):
+class ToDoUpdate(msgspec.Struct):
     is_complete: bool
 
 
-class ToDoResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
+class ToDoResponse(msgspec.Struct):
     id: int
     title: str
     is_complete: bool
     date_created: datetime
+
+    @classmethod
+    def from_model(cls, todo: ToDo) -> ToDoResponse:
+        # msgspec.Struct does not read attributes from Django models.
+        return cls(
+            id=todo.pk,
+            title=todo.title,
+            is_complete=todo.is_complete,
+            date_created=todo.date_created,
+        )
+
+
+class ToDoPage(Page[ToDoResponse]):
+    pass
