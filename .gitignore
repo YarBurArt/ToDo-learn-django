@@ -121,6 +121,17 @@ celerybeat.pid
 # SageMath parsed files
 *.sage.py
 
+# Node and Bun
+node_modules/
+package-lock.json
+.bun/
+bun-debug.log*
+
+# Generated Django assets and local data
+muzk/static/admin/
+muzk/static/frontend/main.js
+muzk/static/frontend/main.js.LICENSE.txt
+
 # Environments
 .env
 .venv
