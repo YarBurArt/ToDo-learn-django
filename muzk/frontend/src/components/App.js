@@ -12,7 +12,7 @@ class App extends Component {
   }
   // get tasks 
   componentDidMount() {
-    fetch("api/todo")
+    fetch("/api/todo/")
       .then(response => {
         if (response.status > 400) {
           return this.setState(() => {

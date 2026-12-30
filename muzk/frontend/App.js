@@ -24,41 +24,41 @@ function formatDate(dateString) {
   const formattedDate = `${day}.${month}.${year} ${hours}:${minutes}:${seconds}`;
   return formattedDate;
 }
-const UpdateTodoButton = ({ todoId }) => {
+const UpdateTodoButton = ({ todoId, isComplete, onUpdate }) => {
   // draws button to change the status of task completion
   const handleUpdateTodo = async () => {
     try {
-      const response = await axios.patch(`${baseUrl}api/todo/update/${todoId}`,{});
-      console.log(response.data); // DEBUG
+      const response = await axios.patch(`${baseUrl}api/todo/${todoId}/`, {
+        is_complete: !isComplete,
+      });
+      onUpdate(response.data);
     } catch (error) {
       // console.error(error); // DEBUG
       alert("Error updating, please reload page");
     }
   }; // TODO: fix reload 
-  return ( 
-    <a href=""> 
-      <button className="update-todo-button" onClick={handleUpdateTodo}>
-        Update status</button>
-    </a>
+  return (
+    <button className="update-todo-button" onClick={handleUpdateTodo}>
+      Update status
+    </button>
   );
 };
-const DeleteTodoButton = ({ todoId }) => { 
+const DeleteTodoButton = ({ todoId, onDelete }) => {
   // draws a button to delete a task from the database 
   const handleDeleteTodo = async () => {
     try { // TODO: create security check before del from DB
-      await axios.delete(`${baseUrl}api/todo/delete/${todoId}`);
+      await axios.delete(`${baseUrl}api/todo/${todoId}/`);
       onDelete(todoId); // from axios to parent element
     } catch (error) {
       // console.error(error); DEBUG
-      alert("Error updating, please reload page");
+      alert("Error deleting, please reload page");
     }
   }; // TODO: fix reload 
   return (
-    <a href="">
-      <button className="delete-todo-button"  onClick={handleDeleteTodo}>
-        Delete</button>
-    </a>
-  )
+    <button className="delete-todo-button" onClick={handleDeleteTodo}>
+      Delete
+    </button>
+  );
 };
 const AboutBlock = () => {
   // plain text with markdown formatting
@@ -149,9 +149,9 @@ class App extends Component {
   }
   // get tasks execute immediately after loading 
   componentDidMount() {
-    fetch(`${baseUrl}api/todo`) // TODO: clean front
+    fetch(`${baseUrl}api/todo/`) // TODO: clean front
       .then(response => {
-        if (response.status > 400) {
+        if (!response.ok) {
           return this.setState(() => {
             return { placeholder: "Something went wrong!" };
           });
@@ -166,17 +166,38 @@ class App extends Component {
       });
   }
 
-  // base list of tasks 
+  handleUpdate = (updatedTodo) => {
+    this.setState(state => ({
+      data: state.data.map(todo =>
+        todo.id === updatedTodo.id ? updatedTodo : todo
+      ),
+    }));
+  };
+
+  handleDelete = (todoId) => {
+    this.setState(state => ({
+      data: state.data.filter(todo => todo.id !== todoId),
+    }));
+  };
+
+  // base list of tasks
   render() {
     return (
        <div><Dropdown/>
       <ul className="task_ul">
         {this.state.loaded ? ( // if the data is loaded from backend
-          this.state.data.map(contact => ( // then go through the data list 
+          this.state.data.map(contact => ( // then go through the data list
             <li className="task_li" key={contact.id}>
               {contact.is_complete ? '✔️' : '❌' } | {contact.title} | {formatDate(contact.date_created)}
-              | <UpdateTodoButton todoId={contact.id} />
-                <DeleteTodoButton todoId={contact.id} />
+              | <UpdateTodoButton
+                  todoId={contact.id}
+                  isComplete={contact.is_complete}
+                  onUpdate={this.handleUpdate}
+                />
+                <DeleteTodoButton
+                  todoId={contact.id}
+                  onDelete={this.handleDelete}
+                />
             </li>
           ))
         ) :(

@@ -8,7 +8,7 @@ Todo ...
 
 Todo is a to-do list application that allows users to create a list of tasks that they need to complete. The project also includes several microservices, such as weather, check-in and blogging. A full CRUD is found in various forms. 
 
-There is also a frontend on react with dynamic loading from DRF, but it's done in an interesting way for the purpose of understanding react.
+There is also a frontend on react with dynamic loading from DMR, but it's done in an interesting way for the purpose of understanding react.
 
 I leave some mistakes just to figure out how to solve them effectively and learn new things.
 
@@ -16,9 +16,9 @@ I leave some mistakes just to figure out how to solve them effectively and learn
 
 To work with the project, you will need to:
 
-1. Install Python 3.10 and Django 3.x on your computer
+1. Install Python 3.15.3 and uv on your computer
 
-1,5. Create a virtual environment via virtualenv (although I find it more convenient via konda)
+1,5. Create a virtual environment via uv sync (although I find it more convenient via konda)
 
 2. Clone the repository into a local folder on your computer:
 
@@ -34,7 +34,9 @@ _OR SSH_
 
 `cd ToDo-learn-django`
 
-`pip install -r requirements.txt`
+`uv sync`
+
+`cd muzk/frontend && bun install --frozen-lockfile && bun run build`
 
 ## Using
 
@@ -42,11 +44,13 @@ To start the server, execute
 
 `cd muzk`
 
-`python manage.py runserver`
+`uv run python manage.py runserver`
 
 Open your browser and go to the address http://127.0.0.1:8000/
 
 If you chose a different port outside of debug, change the backend baseUrl in frontend/constants.js
+
+API docs: [docs/api.md](docs/api.md)
 
 ## TODO
 - normal design

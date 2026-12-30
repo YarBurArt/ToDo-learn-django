@@ -1,10 +1,17 @@
-""" data packaging module  """
-from rest_framework.serializers import ModelSerializer
-from .models import Post
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
-class PostSerializer(ModelSerializer):
-    """ soft serializes task data """
-    class Meta:
-        model = Post
-        fields = ('id', 'title', 'text', 'date_created')
+class PostCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=500)
+    text: str = Field(min_length=1, max_length=1500)
+
+
+class PostResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    text: str
+    date_created: datetime

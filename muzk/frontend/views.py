@@ -1,9 +1,9 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import redirect, render
 
 
 def index(request):
     return render(request, 'frontend/index.html')
 
 
-def frnt(request):  
-    return redirect('http://127.0.0.1:8000/api/todo')
+def frnt(request):
+    return redirect('todo')
