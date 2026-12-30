@@ -1,0 +1,30 @@
+[project]
+name = "muzk"
+version = "1.0.0"
+description = "Django task manager and blog with a django-modern-rest API"
+requires-python = ">=3.15"
+dependencies = [
+    "crispy-bootstrap4>=2026.2",
+    "django>=6.1.4,<7",
+    "django-crispy-forms>=2.7",
+    "django-modern-rest[openapi,pydantic]>=0.18.2",
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs>=6.1.4",
+    "mypy>=2.4.1,<2.5",
+    "ruff>=0.17.8",
+]
+
+[tool.mypy]
+python_version = "3.15"
+
+[tool.ruff]
+target-version = "py315"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests.py" = ["F401"]
+
