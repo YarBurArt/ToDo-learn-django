@@ -52,6 +52,16 @@ If you chose a different port outside of debug, change the backend baseUrl in fr
 
 API docs: [docs/api.md](docs/api.md)
 
+## Docker / Podman
+
+`podman build -t muzk .`
+
+`podman run --rm -p 8000:8000 -v muzk-data:/data muzk`
+
+`docker build -t muzk .`
+
+`docker run --rm -p 8000:8000 -v muzk-data:/data muzk`
+
 ## TODO
 - normal design
 - optimization 

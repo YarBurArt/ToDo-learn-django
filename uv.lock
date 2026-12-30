@@ -221,6 +221,7 @@ dependencies = [
     { name = "django-crispy-forms" },
     { name = "django-modern-rest", extra = ["msgspec"] },
     { name = "msgspec" },
+    { name = "tzdata" },
 ]
 
 [package.dev-dependencies]
@@ -237,6 +238,7 @@ requires-dist = [
     { name = "django-crispy-forms", specifier = ">=2.7" },
     { name = "django-modern-rest", extras = ["msgspec"], specifier = ">=0.18.2" },
     { name = "msgspec", specifier = ">=0.23.0" },
+    { name = "tzdata", specifier = ">=2025.2" },
 ]
 
 [package.metadata.requires-dev]
